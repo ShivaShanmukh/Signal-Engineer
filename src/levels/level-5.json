@@ -1,0 +1,28 @@
+{
+  "id": 5,
+  "type": "layer",
+  "title": "Layer Shift",
+  "instruction": "The path is incomplete — switch layers to find the hidden relay",
+  "hint": "Connect A→B in Layer 1, then switch to Layer 2 to find R and reach END",
+  "nodes": [
+    { "id": 1, "x": 80, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 230, "y": 250, "label": "A", "type": "normal" },
+    { "id": 3, "x": 370, "y": 250, "label": "B", "type": "normal" },
+    { "id": 4, "x": 460, "y": 380, "label": "R", "type": "normal", "layer": 2 },
+    { "id": 5, "x": 560, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": true },
+    { "from": 2, "to": 3, "active": false },
+    { "from": 3, "to": 4, "active": false, "layer": 2 },
+    { "from": 4, "to": 5, "active": false, "layer": 2 }
+  ],
+  "rules": {
+    "requiresLayerSwitch": true,
+    "requiredConnections": [
+      { "from": 2, "to": 3 },
+      { "from": 3, "to": 4 },
+      { "from": 4, "to": 5 }
+    ]
+  }
+}

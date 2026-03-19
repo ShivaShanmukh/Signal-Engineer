@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "type": "connect",
+  "title": "First Contact",
+  "instruction": "Connect A to END to complete the signal path",
+  "hint": "Tap A, then tap END — or drag from A to END",
+  "nodes": [
+    { "id": 1, "x": 150, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 300, "y": 250, "label": "A", "type": "normal" },
+    { "id": 3, "x": 450, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": true },
+    { "from": 2, "to": 3, "active": false }
+  ],
+  "rules": {
+    "requiredConnections": [
+      { "from": 2, "to": 3 }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": 3,
+  "type": "route",
+  "title": "Choose Your Path",
+  "instruction": "Find the safe route — some connections are blocked",
+  "hint": "Red-tinted connections are blocked. Take the lower path through C and D.",
+  "nodes": [
+    { "id": 1, "x": 100, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 250, "y": 150, "label": "A", "type": "normal" },
+    { "id": 3, "x": 400, "y": 150, "label": "B", "type": "normal" },
+    { "id": 4, "x": 250, "y": 350, "label": "C", "type": "normal" },
+    { "id": 5, "x": 400, "y": 350, "label": "D", "type": "normal" },
+    { "id": 6, "x": 530, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false },
+    { "from": 2, "to": 3, "active": false, "blocked": true },
+    { "from": 3, "to": 6, "active": false, "blocked": true },
+    { "from": 1, "to": 4, "active": false },
+    { "from": 4, "to": 5, "active": false },
+    { "from": 5, "to": 6, "active": false }
+  ],
+  "rules": {
+    "requiredConnections": [
+      { "from": 1, "to": 4 },
+      { "from": 4, "to": 5 },
+      { "from": 5, "to": 6 }
+    ]
+  }
+}

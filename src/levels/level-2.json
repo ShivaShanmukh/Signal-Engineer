@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "type": "connect",
+  "title": "Branch Signal",
+  "instruction": "Route the signal through both branches to reach END",
+  "hint": "A splits into two paths — connect both B and C, then link them to END",
+  "nodes": [
+    { "id": 1, "x": 100, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 250, "y": 250, "label": "A", "type": "normal" },
+    { "id": 3, "x": 400, "y": 150, "label": "B", "type": "normal" },
+    { "id": 4, "x": 400, "y": 350, "label": "C", "type": "normal" },
+    { "id": 5, "x": 530, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": true },
+    { "from": 2, "to": 3, "active": true },
+    { "from": 2, "to": 4, "active": false },
+    { "from": 3, "to": 5, "active": false },
+    { "from": 4, "to": 5, "active": false }
+  ],
+  "rules": {
+    "requiredConnections": [
+      { "from": 2, "to": 4 },
+      { "from": 3, "to": 5 },
+      { "from": 4, "to": 5 }
+    ]
+  }
+}

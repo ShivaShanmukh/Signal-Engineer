@@ -9,7 +9,7 @@ export function StartScreen() {
 
   return (
     <div
-      className="min-h-screen relative overflow-hidden flex items-center justify-center"
+      className="min-h-screen relative overflow-hidden flex items-center justify-center px-4"
       style={{ backgroundColor: 'var(--game-bg)', fontFamily: 'Inter, system-ui, sans-serif' }}
     >
       <div className="absolute inset-0 opacity-20">
@@ -25,22 +25,22 @@ export function StartScreen() {
         />
       </div>
 
-      <div className="relative z-10 text-center px-6 max-w-2xl">
+      <div className="relative z-10 text-center px-4 sm:px-6 max-w-2xl w-full">
         <motion.div
-          className="mb-8 flex justify-center"
+          className="mb-6 sm:mb-8 flex justify-center"
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
           <div
-            className="w-24 h-24 rounded-3xl flex items-center justify-center"
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl flex items-center justify-center"
             style={{
               backgroundColor: 'var(--game-primary)',
               boxShadow: '0 0 60px rgba(77, 166, 255, 0.4)',
               border: '2px solid rgba(77, 166, 255, 0.3)',
             }}
           >
-            <Zap className="w-12 h-12" style={{ color: 'var(--game-bg)' }} strokeWidth={2.5} />
+            <Zap className="w-10 h-10 sm:w-12 sm:h-12" style={{ color: 'var(--game-bg)' }} strokeWidth={2.5} />
           </div>
         </motion.div>
 
@@ -48,7 +48,7 @@ export function StartScreen() {
           className="mb-3"
           style={{
             color: 'var(--game-text)',
-            fontSize: '3.5rem',
+            fontSize: 'clamp(2.25rem, 8vw, 3.5rem)',
             fontWeight: 700,
             letterSpacing: '-0.02em',
             textShadow: '0 0 40px rgba(77, 166, 255, 0.3)',
@@ -61,8 +61,8 @@ export function StartScreen() {
         </motion.h1>
 
         <motion.p
-          className="mb-12"
-          style={{ color: 'var(--game-text-muted)', fontSize: '1.125rem', lineHeight: '1.6' }}
+          className="mb-10 sm:mb-12"
+          style={{ color: 'var(--game-text-muted)', fontSize: 'clamp(0.9375rem, 3vw, 1.125rem)', lineHeight: '1.6' }}
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
@@ -78,7 +78,7 @@ export function StartScreen() {
         >
           <button
             onClick={() => dispatch({ type: 'START_GAME' })}
-            className="px-10 py-4 rounded-2xl min-w-[220px]"
+            className="px-10 py-4 rounded-2xl w-full sm:w-auto sm:min-w-[220px]"
             style={{
               backgroundColor: 'var(--game-primary)',
               color: 'var(--game-bg)',
@@ -86,6 +86,7 @@ export function StartScreen() {
               fontWeight: 600,
               boxShadow: '0 0 40px rgba(77, 166, 255, 0.4)',
               border: '2px solid rgba(77, 166, 255, 0.3)',
+              minHeight: '52px',
             }}
           >
             {hasSavedGame ? 'Continue' : 'Start'}
@@ -93,7 +94,7 @@ export function StartScreen() {
         </motion.div>
 
         <motion.p
-          className="mt-16"
+          className="mt-12 sm:mt-16"
           style={{ color: 'var(--game-text-ghost)', fontSize: '0.75rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

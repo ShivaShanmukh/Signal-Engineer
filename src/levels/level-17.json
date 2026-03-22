@@ -1,0 +1,30 @@
+{
+  "id": 17,
+  "type": "combined",
+  "title": "Sequence Through Layers",
+  "instruction": "Activate relays in order — some are hidden on Layer 2",
+  "hint": "Order: 1→2 in Layer 1, switch to Layer 2 for 3, then back for END.",
+  "nodes": [
+    { "id": 1, "x": 60, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 190, "y": 150, "label": "1", "type": "normal" },
+    { "id": 3, "x": 320, "y": 250, "label": "2", "type": "normal" },
+    { "id": 4, "x": 320, "y": 400, "label": "3", "type": "normal", "layer": 2 },
+    { "id": 5, "x": 460, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false },
+    { "from": 2, "to": 3, "active": false },
+    { "from": 3, "to": 4, "active": false, "layer": 2 },
+    { "from": 4, "to": 5, "active": false }
+  ],
+  "rules": {
+    "requiresLayerSwitch": true,
+    "sequenceOrder": [2, 3, 4, 5],
+    "requiredConnections": [
+      { "from": 1, "to": 2 },
+      { "from": 2, "to": 3 },
+      { "from": 3, "to": 4 },
+      { "from": 4, "to": 5 }
+    ]
+  }
+}

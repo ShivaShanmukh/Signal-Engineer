@@ -1,0 +1,27 @@
+{
+  "id": 6,
+  "type": "route",
+  "title": "Fake Detour",
+  "instruction": "One branch is a dead end — find the real path to END",
+  "hint": "The dimmed connection is a decoy. Take the lower route through D.",
+  "nodes": [
+    { "id": 1, "x": 80, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 220, "y": 250, "label": "A", "type": "normal" },
+    { "id": 3, "x": 350, "y": 130, "label": "X", "type": "normal", "fake": true },
+    { "id": 4, "x": 350, "y": 370, "label": "D", "type": "normal" },
+    { "id": 5, "x": 520, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": true },
+    { "from": 2, "to": 3, "active": false, "fake": true },
+    { "from": 3, "to": 5, "active": false, "fake": true },
+    { "from": 2, "to": 4, "active": false },
+    { "from": 4, "to": 5, "active": false }
+  ],
+  "rules": {
+    "requiredConnections": [
+      { "from": 2, "to": 4 },
+      { "from": 4, "to": 5 }
+    ]
+  }
+}

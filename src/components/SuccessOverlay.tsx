@@ -13,7 +13,7 @@ interface SuccessOverlayProps {
 export function SuccessOverlay({ levelTitle, currentLevel, totalLevels, isLastLevel, onNextLevel, onReplay }: SuccessOverlayProps) {
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center"
+      className="fixed inset-0 z-50 flex items-center justify-center px-4"
       style={{
         backgroundColor: 'rgba(11, 15, 26, 0.95)',
         backdropFilter: 'blur(12px)',
@@ -24,7 +24,7 @@ export function SuccessOverlay({ levelTitle, currentLevel, totalLevels, isLastLe
       transition={{ duration: 0.5 }}
     >
       <motion.div
-        className="text-center px-8"
+        className="text-center px-6 sm:px-8 max-w-md w-full"
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.15 }}
@@ -60,7 +60,7 @@ export function SuccessOverlay({ levelTitle, currentLevel, totalLevels, isLastLe
         </motion.h1>
 
         <motion.p
-          className="mb-6"
+          className="mb-4"
           style={{ color: 'var(--game-text-muted)', fontSize: '0.9375rem' }}
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -69,25 +69,16 @@ export function SuccessOverlay({ levelTitle, currentLevel, totalLevels, isLastLe
           {levelTitle}
         </motion.p>
 
-        <motion.div
-          className="flex items-center justify-center gap-2 mb-8"
+        {/* Compact progress text instead of 20 dots */}
+        <motion.p
+          className="mb-8"
+          style={{ color: 'var(--game-text-dim)', fontSize: '0.8125rem' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.5 }}
         >
-          {Array.from({ length: totalLevels }, (_, i) => (
-            <div
-              key={i}
-              className="rounded-full"
-              style={{
-                width: '8px',
-                height: '8px',
-                backgroundColor: i < currentLevel ? 'var(--game-success)' : 'rgba(148, 163, 184, 0.25)',
-                boxShadow: i < currentLevel ? '0 0 6px rgba(74, 222, 128, 0.5)' : 'none',
-              }}
-            />
-          ))}
-        </motion.div>
+          Level {currentLevel} of {totalLevels} complete
+        </motion.p>
 
         <motion.div
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
@@ -97,13 +88,14 @@ export function SuccessOverlay({ levelTitle, currentLevel, totalLevels, isLastLe
         >
           <button
             onClick={onNextLevel}
-            className="px-8 py-4 rounded-2xl flex items-center gap-3 min-w-[200px] justify-center"
+            className="px-8 py-4 rounded-2xl flex items-center gap-3 w-full sm:w-auto sm:min-w-[200px] justify-center"
             style={{
               backgroundColor: 'var(--game-success)',
               color: 'var(--game-bg)',
               fontSize: '1.125rem',
               fontWeight: 600,
               boxShadow: '0 0 40px rgba(74, 222, 128, 0.4)',
+              minHeight: '52px',
             }}
           >
             <span>{isLastLevel ? 'Finish' : 'Next Level'}</span>
@@ -112,13 +104,14 @@ export function SuccessOverlay({ levelTitle, currentLevel, totalLevels, isLastLe
 
           <button
             onClick={onReplay}
-            className="px-8 py-4 rounded-2xl flex items-center gap-3 min-w-[200px] justify-center"
+            className="px-8 py-4 rounded-2xl flex items-center gap-3 w-full sm:w-auto sm:min-w-[200px] justify-center"
             style={{
               backgroundColor: 'var(--game-surface)',
               color: 'var(--game-text-muted)',
               fontSize: '1.125rem',
               fontWeight: 600,
               border: '2px solid var(--game-border)',
+              minHeight: '52px',
             }}
           >
             <RotateCcw className="w-5 h-5" />
@@ -127,7 +120,7 @@ export function SuccessOverlay({ levelTitle, currentLevel, totalLevels, isLastLe
         </motion.div>
 
         <motion.p
-          className="mt-8"
+          className="mt-8 hidden sm:block"
           style={{ color: 'var(--game-text-muted)', fontSize: '0.875rem' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.5 }}

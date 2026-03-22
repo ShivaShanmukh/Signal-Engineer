@@ -1,0 +1,29 @@
+{
+  "id": 14,
+  "type": "layer",
+  "title": "Directed Layers",
+  "instruction": "Follow the arrows across both layers to reach END",
+  "hint": "Layer 1: START→A→B. Switch to Layer 2: B→C→END.",
+  "nodes": [
+    { "id": 1, "x": 80, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 220, "y": 150, "label": "A", "type": "normal" },
+    { "id": 3, "x": 370, "y": 250, "label": "B", "type": "normal" },
+    { "id": 4, "x": 370, "y": 400, "label": "C", "type": "normal", "layer": 2 },
+    { "id": 5, "x": 520, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false, "directional": true },
+    { "from": 2, "to": 3, "active": false, "directional": true },
+    { "from": 3, "to": 4, "active": false, "directional": true, "layer": 2 },
+    { "from": 4, "to": 5, "active": false, "directional": true, "layer": 2 }
+  ],
+  "rules": {
+    "requiresLayerSwitch": true,
+    "requiredConnections": [
+      { "from": 1, "to": 2 },
+      { "from": 2, "to": 3 },
+      { "from": 3, "to": 4 },
+      { "from": 4, "to": 5 }
+    ]
+  }
+}

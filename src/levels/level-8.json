@@ -1,0 +1,28 @@
+{
+  "id": 8,
+  "type": "route",
+  "title": "One-Way Signal",
+  "instruction": "Signals flow one direction only — follow the arrows",
+  "hint": "You can only move forward along the arrows. Go START→A→C→END.",
+  "nodes": [
+    { "id": 1, "x": 80, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 230, "y": 150, "label": "A", "type": "normal" },
+    { "id": 3, "x": 230, "y": 350, "label": "B", "type": "normal" },
+    { "id": 4, "x": 400, "y": 250, "label": "C", "type": "normal" },
+    { "id": 5, "x": 520, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false, "directional": true },
+    { "from": 1, "to": 3, "active": false, "directional": true },
+    { "from": 2, "to": 4, "active": false, "directional": true },
+    { "from": 3, "to": 4, "active": false, "blocked": true, "directional": true },
+    { "from": 4, "to": 5, "active": false, "directional": true }
+  ],
+  "rules": {
+    "requiredConnections": [
+      { "from": 1, "to": 2 },
+      { "from": 2, "to": 4 },
+      { "from": 4, "to": 5 }
+    ]
+  }
+}

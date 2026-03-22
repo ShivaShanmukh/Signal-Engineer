@@ -1,5 +1,6 @@
 import { createContext, useContext, useReducer, type ReactNode, type Dispatch } from 'react';
 import type { PuzzleState } from '../logic/levelEngine';
+import { getTimerForLevel } from '../logic/timerConfig';
 
 export type Screen = 'start' | 'levelSelect' | 'gameplay';
 
@@ -17,6 +18,10 @@ export interface GameState {
   puzzle: PuzzleState;
   showHint: boolean;
   error: string | null;
+  // Timer
+  timerSeconds: number;
+  timerRunning: boolean;
+  timerExpired: boolean;
 }
 
 export type GameAction =
@@ -35,7 +40,12 @@ export type GameAction =
   | { type: 'SHOW_HINT' }
   | { type: 'HIDE_HINT' }
   | { type: 'SHOW_ERROR'; message: string }
-  | { type: 'HIDE_ERROR' };
+  | { type: 'HIDE_ERROR' }
+  // Timer
+  | { type: 'START_TIMER' }
+  | { type: 'TICK_TIMER' }
+  | { type: 'PAUSE_TIMER' }
+  | { type: 'EXPIRE_TIMER' };
 
 const initialState: GameState = {
   currentScreen: 'start',
@@ -44,6 +54,9 @@ const initialState: GameState = {
   puzzle: { ...emptyPuzzle },
   showHint: false,
   error: null,
+  timerSeconds: 300,
+  timerRunning: false,
+  timerExpired: false,
 };
 
 function gameReducer(state: GameState, action: GameAction): GameState {
@@ -52,10 +65,10 @@ function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, currentScreen: 'levelSelect' };
 
     case 'GO_TO_START':
-      return { ...state, currentScreen: 'start' };
+      return { ...state, currentScreen: 'start', timerRunning: false };
 
     case 'GO_TO_LEVEL_SELECT':
-      return { ...state, currentScreen: 'levelSelect', showHint: false, error: null };
+      return { ...state, currentScreen: 'levelSelect', showHint: false, error: null, timerRunning: false };
 
     case 'LOAD_LEVEL':
     case 'NEXT_LEVEL':
@@ -66,6 +79,9 @@ function gameReducer(state: GameState, action: GameAction): GameState {
         puzzle: action.puzzle,
         showHint: false,
         error: null,
+        timerSeconds: getTimerForLevel(action.levelId),
+        timerRunning: true,
+        timerExpired: false,
       };
 
     case 'COMPLETE_CONNECTION':
@@ -78,10 +94,33 @@ function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         unlockedLevel: Math.max(state.unlockedLevel, state.currentLevel + 1),
+        timerRunning: false,
       };
 
     case 'RESET_LEVEL':
-      return { ...state, puzzle: action.puzzle, showHint: false, error: null };
+      return {
+        ...state,
+        puzzle: action.puzzle,
+        showHint: false,
+        error: null,
+        timerSeconds: getTimerForLevel(state.currentLevel),
+        timerRunning: true,
+        timerExpired: false,
+      };
+
+    // Timer
+    case 'START_TIMER':
+      return { ...state, timerRunning: true };
+
+    case 'TICK_TIMER':
+      if (!state.timerRunning || state.timerSeconds <= 0) return state;
+      return { ...state, timerSeconds: state.timerSeconds - 1 };
+
+    case 'PAUSE_TIMER':
+      return { ...state, timerRunning: false };
+
+    case 'EXPIRE_TIMER':
+      return { ...state, timerRunning: false, timerExpired: true };
 
     case 'SHOW_HINT':
       return { ...state, showHint: true };

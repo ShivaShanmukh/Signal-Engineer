@@ -1,0 +1,33 @@
+{
+  "id": 7,
+  "type": "route",
+  "title": "Triple Block",
+  "instruction": "Three paths are blocked — only one is safe",
+  "hint": "Try the middle route through C — the top and bottom are blocked.",
+  "nodes": [
+    { "id": 1, "x": 80, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 220, "y": 100, "label": "A", "type": "normal" },
+    { "id": 3, "x": 220, "y": 250, "label": "C", "type": "normal" },
+    { "id": 4, "x": 220, "y": 400, "label": "B", "type": "normal" },
+    { "id": 5, "x": 400, "y": 100, "label": "D", "type": "normal" },
+    { "id": 6, "x": 400, "y": 250, "label": "E", "type": "normal" },
+    { "id": 7, "x": 520, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false },
+    { "from": 1, "to": 3, "active": false },
+    { "from": 1, "to": 4, "active": false },
+    { "from": 2, "to": 5, "active": false, "blocked": true },
+    { "from": 4, "to": 7, "active": false, "blocked": true },
+    { "from": 3, "to": 6, "active": false },
+    { "from": 5, "to": 7, "active": false, "blocked": true },
+    { "from": 6, "to": 7, "active": false }
+  ],
+  "rules": {
+    "requiredConnections": [
+      { "from": 1, "to": 3 },
+      { "from": 3, "to": 6 },
+      { "from": 6, "to": 7 }
+    ]
+  }
+}

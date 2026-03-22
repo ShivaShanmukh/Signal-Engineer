@@ -2,3 +2,5 @@ node_modules
 dist
 .vercel
 *.local
+package-html5
+signal-shift.zip

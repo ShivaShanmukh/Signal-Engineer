@@ -32,19 +32,46 @@ export function attemptMove(
   toId: number
 ): MoveResult {
   const conn = findConnection(state.connections, fromId, toId);
-  if (!conn) {
+
+  // Also try reverse for non-directional connections
+  const reverseConn = !conn ? findConnection(state.connections, toId, fromId) : null;
+
+  if (!conn && !reverseConn) {
     return { valid: false, puzzle: state };
   }
 
-  if (conn.layer != null && conn.layer !== state.currentLayer) {
+  // If we found a reverse connection, check if it's directional
+  if (!conn && reverseConn) {
+    if (reverseConn.directional) {
+      return { valid: false, error: 'Signals only flow in one direction — follow the arrows', puzzle: state };
+    }
+    // For non-directional, treat reverse as forward
+    return attemptMove(level, state, toId, fromId);
+  }
+
+  // At this point conn is defined
+  const activeConn = conn!;
+
+  // Layer check
+  if (activeConn.layer != null && activeConn.layer !== state.currentLayer) {
     return { valid: false, puzzle: state };
   }
 
-  if (level.type === 'route' && conn.blocked) {
+  // Directional check — can't go backwards
+  if (activeConn.directional) {
+    // Connection is from→to only; we already validated direction above
+  }
+
+  // Blocked path check
+  if ((level.type === 'route' || level.type === 'combined') && activeConn.blocked) {
     return { valid: false, error: 'That path is blocked — try another route', puzzle: state };
   }
 
-  if (level.type === 'sequence') {
+  // Fake connection — allow activation but it won't count for completion
+  // (fake connections still activate visually for player feedback)
+
+  // Sequence check
+  if (level.type === 'sequence' || (level.type === 'combined' && level.rules.sequenceOrder)) {
     const seqResult = validateSequenceStep(level.rules, state.sequence, toId);
     if (!seqResult.valid) {
       return {
@@ -60,7 +87,8 @@ export function attemptMove(
   }
 
   const newConnections = activateConnection(state.connections, fromId, toId);
-  const newSequence = level.type === 'sequence'
+  const needsSequence = level.type === 'sequence' || (level.type === 'combined' && level.rules.sequenceOrder);
+  const newSequence = needsSequence
     ? [...state.sequence, toId]
     : state.sequence;
 

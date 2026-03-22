@@ -55,6 +55,8 @@
   --game-text-dim: #64748b;
   --game-text-ghost: #475569;
   --game-border: #2d3748;
+  --game-timer: #4DA6FF;
+  --game-timer-warn: #FBB036;
 }
 
 .dark {

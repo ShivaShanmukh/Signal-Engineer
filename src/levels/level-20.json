@@ -1,0 +1,42 @@
+{
+  "id": 20,
+  "type": "combined",
+  "title": "Final Signal",
+  "instruction": "Route blue and orange signals across layers, avoid fakes, and reach END",
+  "hint": "Blue: START→A→B in Layer 1. Orange: Switch to Layer 2 for C→D. Both merge at M→END. Ignore fake node X.",
+  "nodes": [
+    { "id": 1, "x": 50, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 160, "y": 140, "label": "A", "type": "normal", "signalColor": "blue" },
+    { "id": 3, "x": 290, "y": 140, "label": "B", "type": "normal", "signalColor": "blue" },
+    { "id": 4, "x": 160, "y": 370, "label": "C", "type": "normal", "signalColor": "orange", "layer": 2 },
+    { "id": 5, "x": 290, "y": 370, "label": "D", "type": "normal", "signalColor": "orange", "layer": 2 },
+    { "id": 6, "x": 290, "y": 50, "label": "X", "type": "normal", "fake": true },
+    { "id": 7, "x": 420, "y": 250, "label": "M", "type": "normal" },
+    { "id": 8, "x": 550, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false, "signalColor": "blue" },
+    { "from": 2, "to": 3, "active": false, "signalColor": "blue" },
+    { "from": 3, "to": 7, "active": false, "signalColor": "blue" },
+    { "from": 1, "to": 4, "active": false, "signalColor": "orange", "layer": 2 },
+    { "from": 4, "to": 5, "active": false, "signalColor": "orange", "layer": 2 },
+    { "from": 5, "to": 7, "active": false, "signalColor": "orange" },
+    { "from": 2, "to": 6, "active": false, "fake": true },
+    { "from": 6, "to": 7, "active": false, "fake": true },
+    { "from": 7, "to": 8, "active": false }
+  ],
+  "rules": {
+    "requiresLayerSwitch": true,
+    "splitTarget": 7,
+    "requiredConnections": [
+      { "from": 1, "to": 2 },
+      { "from": 2, "to": 3 },
+      { "from": 3, "to": 7 },
+      { "from": 1, "to": 4 },
+      { "from": 4, "to": 5 },
+      { "from": 5, "to": 7 },
+      { "from": 7, "to": 8 }
+    ],
+    "requiredSignalColors": ["blue", "orange"]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": 12,
+  "type": "sequence",
+  "title": "Color Sequence",
+  "instruction": "Route the blue signal through matching relays to END",
+  "hint": "Only blue nodes accept the signal. Follow: blue-1 → blue-2 → END.",
+  "nodes": [
+    { "id": 1, "x": 80, "y": 250, "label": "START", "type": "start", "signalColor": "blue" },
+    { "id": 2, "x": 220, "y": 150, "label": "B1", "type": "normal", "signalColor": "blue" },
+    { "id": 3, "x": 220, "y": 350, "label": "O1", "type": "normal", "signalColor": "orange" },
+    { "id": 4, "x": 400, "y": 250, "label": "B2", "type": "normal", "signalColor": "blue" },
+    { "id": 5, "x": 530, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false, "signalColor": "blue" },
+    { "from": 1, "to": 3, "active": false, "signalColor": "orange" },
+    { "from": 2, "to": 4, "active": false, "signalColor": "blue" },
+    { "from": 3, "to": 4, "active": false, "signalColor": "orange" },
+    { "from": 4, "to": 5, "active": false, "signalColor": "blue" }
+  ],
+  "rules": {
+    "sequenceOrder": [2, 4, 5],
+    "requiredSignalColors": ["blue"]
+  }
+}

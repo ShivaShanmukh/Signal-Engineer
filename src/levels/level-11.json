@@ -1,0 +1,26 @@
+{
+  "id": 11,
+  "type": "sequence",
+  "title": "Branch Sequence",
+  "instruction": "Activate in order, but two paths merge at the end",
+  "hint": "Go 1→2→3→END. The branch through X is a shortcut that won't work.",
+  "nodes": [
+    { "id": 1, "x": 80, "y": 250, "label": "START", "type": "start" },
+    { "id": 2, "x": 200, "y": 150, "label": "1", "type": "normal" },
+    { "id": 3, "x": 200, "y": 350, "label": "X", "type": "normal", "fake": true },
+    { "id": 4, "x": 350, "y": 150, "label": "2", "type": "normal" },
+    { "id": 5, "x": 460, "y": 250, "label": "3", "type": "normal" },
+    { "id": 6, "x": 560, "y": 250, "label": "END", "type": "end" }
+  ],
+  "connections": [
+    { "from": 1, "to": 2, "active": false },
+    { "from": 1, "to": 3, "active": false, "fake": true },
+    { "from": 3, "to": 5, "active": false, "fake": true },
+    { "from": 2, "to": 4, "active": false },
+    { "from": 4, "to": 5, "active": false },
+    { "from": 5, "to": 6, "active": false }
+  ],
+  "rules": {
+    "sequenceOrder": [2, 4, 5, 6]
+  }
+}

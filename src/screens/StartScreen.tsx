@@ -9,8 +9,16 @@ export function StartScreen() {
 
   return (
     <div
-      className="min-h-screen relative overflow-hidden flex items-center justify-center px-4"
-      style={{ backgroundColor: 'var(--game-bg)', fontFamily: 'Inter, system-ui, sans-serif' }}
+      className="relative overflow-hidden flex items-center justify-center px-4"
+      style={{
+        height: '100dvh',
+        backgroundColor: 'var(--game-bg)',
+        fontFamily: 'Inter, system-ui, sans-serif',
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        paddingLeft: 'env(safe-area-inset-left)',
+        paddingRight: 'env(safe-area-inset-right)',
+      }}
     >
       <div className="absolute inset-0 opacity-20">
         <div

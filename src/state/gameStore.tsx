@@ -2,6 +2,25 @@ import { createContext, useContext, useReducer, type ReactNode, type Dispatch } 
 import type { PuzzleState } from '../logic/levelEngine';
 import { getTimerForLevel } from '../logic/timerConfig';
 
+const STORAGE_KEY = 'signal-shift-progress';
+
+function loadProgress(): number {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = parseInt(saved, 10);
+      if (!isNaN(parsed) && parsed >= 1) return parsed;
+    }
+  } catch { /* localStorage unavailable — fail silently */ }
+  return 1;
+}
+
+function saveProgress(level: number): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, String(level));
+  } catch { /* fail silently */ }
+}
+
 export type Screen = 'start' | 'levelSelect' | 'gameplay';
 
 const emptyPuzzle: PuzzleState = {
@@ -47,10 +66,12 @@ export type GameAction =
   | { type: 'PAUSE_TIMER' }
   | { type: 'EXPIRE_TIMER' };
 
+const savedLevel = loadProgress();
+
 const initialState: GameState = {
   currentScreen: 'start',
   currentLevel: 1,
-  unlockedLevel: 1,
+  unlockedLevel: savedLevel,
   puzzle: { ...emptyPuzzle },
   showHint: false,
   error: null,
@@ -90,12 +111,15 @@ function gameReducer(state: GameState, action: GameAction): GameState {
     case 'SWITCH_LAYER':
       return { ...state, puzzle: action.puzzle };
 
-    case 'LEVEL_COMPLETE':
+    case 'LEVEL_COMPLETE': {
+      const newUnlocked = Math.max(state.unlockedLevel, state.currentLevel + 1);
+      saveProgress(newUnlocked);
       return {
         ...state,
-        unlockedLevel: Math.max(state.unlockedLevel, state.currentLevel + 1),
+        unlockedLevel: newUnlocked,
         timerRunning: false,
       };
+    }
 
     case 'RESET_LEVEL':
       return {

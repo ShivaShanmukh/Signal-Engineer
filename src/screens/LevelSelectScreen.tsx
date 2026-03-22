@@ -28,8 +28,16 @@ export function LevelSelectScreen() {
 
   return (
     <div
-      className="min-h-screen relative overflow-hidden flex flex-col"
-      style={{ backgroundColor: 'var(--game-bg)', fontFamily: 'Inter, system-ui, sans-serif' }}
+      className="relative overflow-hidden flex flex-col"
+      style={{
+        height: '100dvh',
+        backgroundColor: 'var(--game-bg)',
+        fontFamily: 'Inter, system-ui, sans-serif',
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        paddingLeft: 'env(safe-area-inset-left)',
+        paddingRight: 'env(safe-area-inset-right)',
+      }}
     >
       <header className="relative z-20 px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between">
         <button

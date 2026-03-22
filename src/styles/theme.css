@@ -144,6 +144,19 @@
 
   body {
     @apply bg-background text-foreground;
+    overscroll-behavior: none;
+  }
+
+  button, [role="button"], a {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+  }
+
+  button:active, [role="button"]:active {
+    opacity: 0.8;
+    transform: scale(0.97);
   }
 
   /**

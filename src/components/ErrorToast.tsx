@@ -31,7 +31,7 @@ export function ErrorToast({ show, message, onDismiss }: ErrorToastProps) {
             <p className="flex-1" style={{ color: 'var(--game-text)', fontSize: '0.875rem' }}>
               {message}
             </p>
-            <button onClick={onDismiss} className="p-1 flex-shrink-0" style={{ color: 'var(--game-text-muted)' }} aria-label="Dismiss">
+            <button onClick={onDismiss} className="p-2.5 flex-shrink-0 flex items-center justify-center" style={{ color: 'var(--game-text-muted)', minWidth: '44px', minHeight: '44px' }} aria-label="Dismiss">
               <X className="w-4 h-4" />
             </button>
           </div>

@@ -56,8 +56,8 @@ export function HintModal({ show, hintText, onDismiss }: HintModalProps) {
 
               <button
                 onClick={onDismiss}
-                className="w-full px-4 py-2.5 rounded-xl"
-                style={{ backgroundColor: 'rgba(77, 166, 255, 0.2)', color: 'var(--game-primary)', fontSize: '0.875rem', fontWeight: 600 }}
+                className="w-full px-4 py-2.5 rounded-xl flex items-center justify-center"
+                style={{ backgroundColor: 'rgba(77, 166, 255, 0.2)', color: 'var(--game-primary)', fontSize: '0.875rem', fontWeight: 600, minHeight: '48px' }}
                 autoFocus
               >
                 Got it
